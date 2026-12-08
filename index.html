@@ -17,7 +17,7 @@
   <link rel="icon" href="image/adelmo/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Noto+Serif+Display:wght@600&amp;family=PT+Sans+Narrow:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=PT+Sans+Narrow:wght@700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Adelmo Barbearia","url":"https://adelmobarbearia.vercel.app/","image":"https://adelmobarbearia.vercel.app/image/adelmo/atendimento.webp","telephone":"+55 11 99726-4139","address":{"@type":"PostalAddress","streetAddress":"Avenida Amélia Latorre, 312","addressLocality":"Jundiaí","addressRegion":"SP","postalCode":"13211-815","addressCountry":"BR"},"openingHours":["Tu-Fr 09:00-19:00","Sa 08:00-16:00"],"sameAs":["https://www.instagram.com/adelmo_barbearia/","https://www.google.com/maps?cid=7343466174772186048"]}</script>
   <script src="script.js" defer></script>
@@ -90,7 +90,7 @@
         <div class="service-grid">
           <article class="service-card"><img src="image/adelmo/corte-perfil.webp" alt="" loading="lazy"><div><h3>Corte masculino</h3><p>Cortes clássicos e atuais, respeitando seu estilo e suas preferências.</p></div></article>
           <article class="service-card"><img src="image/adelmo/corte-lateral.webp" alt="" loading="lazy"><div><h3>Barba</h3><p>Cuidado e acabamento para valorizar sua aparência.</p></div></article>
-          <article class="service-card"><div class="service-mark" aria-hidden="true">✂</div><div><h3>Corte infantil</h3><p>Atendimento com paciência, atenção e cuidado especial para os pequenos.</p></div></article>
+          <article class="service-card"><img src="image/adelmo/atendimento-infantil.webp" alt="" loading="lazy"><div><h3>Corte infantil</h3><p>Atendimento com paciência, atenção e cuidado especial para os pequenos.</p></div></article>
           <article class="service-card"><img src="image/adelmo/corte-acabamento.webp" alt="" loading="lazy"><div><h3>Cabelo e barba</h3><p>Uma experiência completa de cuidado pessoal e valorização do seu estilo.</p></div></article>
         </div>
         <a class="button" href="https://wa.me/5511997264139?text=Ol%C3%A1!%20Conheci%20a%20Adelmo%20Barbearia%20pelo%20site%20e%20gostaria%20de%20consultar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-conversion="whatsapp" data-placement="servicos">Consulte nossos serviços</a>
@@ -161,14 +161,16 @@
               <a href="https://share.google/4kIGk8BARej54syvx" target="_blank" rel="noopener" aria-label="Ler a avaliação de Lucas Henrique no Google">Ler no Google</a>
             </li>
           </ul>
+        </div>
+        <div class="review-bottom">
           <div class="carousel-controls">
             <button type="button" data-previous aria-controls="review-track" aria-label="Avaliação anterior">←</button>
-            <span data-position aria-hidden="true"></span>
+            <span data-position aria-live="polite"></span>
             <button type="button" data-next aria-controls="review-track" aria-label="Próxima avaliação">→</button>
             <button type="button" data-autoplay aria-controls="review-track" aria-label="Pausar rotação" title="Pausar rotação">Ⅱ</button>
           </div>
+          <a class="button outline" href="https://www.google.com/search?q=adelmo+barbearia#lrd=0x94cf25179c8ddd2f:0x65e93b941f648bc0,1,,,," target="_blank" rel="noopener">Confira nossas avaliações no Google</a>
         </div>
-        <a class="button outline" href="https://www.google.com/search?q=adelmo+barbearia#lrd=0x94cf25179c8ddd2f:0x65e93b941f648bc0,1,,,," target="_blank" rel="noopener">Confira nossas avaliações no Google</a>
       </div>
     </section>
 
@@ -182,12 +184,17 @@
           </div>
           <a class="button outline" href="https://www.instagram.com/adelmo_barbearia/" target="_blank" rel="noopener" data-conversion="instagram">@adelmo_barbearia</a>
         </div>
-        <div class="gallery"><img src="image/adelmo/corte-em-andamento.webp" alt="Adelmo cortando o cabelo de um cliente" loading="lazy">
-          <img src="image/adelmo/corte-perfil.webp" alt="Corte e barba vistos de perfil" loading="lazy">
-          <img src="image/adelmo/corte-acabamento.webp" alt="Acabamento lateral do corte" loading="lazy">
-          <img src="image/adelmo/fachada.webp" alt="Fachada da Adelmo Barbearia na Avenida Amélia Latorre" loading="lazy">
-          <img src="image/adelmo/corte-lateral.webp" alt="Corte degradê visto de lado" loading="lazy">
-          <img src="image/adelmo/corte-vista-posterior.webp" alt="Acabamento na nuca" loading="lazy"></div>
+        <div class="gallery" id="gallery-track" tabindex="0" aria-label="Fotos reais dos atendimentos e cortes">
+          <img class="is-active" src="image/adelmo/corte-em-andamento.webp" alt="Adelmo cortando o cabelo de um cliente" loading="lazy">
+          <img src="image/adelmo/atendimento-infantil.webp" alt="Adelmo atendendo uma criança" loading="lazy">
+          <img src="image/adelmo/corte-perfil.webp" alt="Resultado de corte e barba visto de perfil" loading="lazy">
+          <img src="image/adelmo/cliente-com-adelmo.webp" alt="Adelmo com um cliente após o atendimento" loading="lazy">
+          <img src="image/adelmo/resultado-corte.webp" alt="Resultado de corte masculino visto de lado" loading="lazy">
+          <img src="image/adelmo/corte-acabamento.webp" alt="Acabamento lateral de corte masculino" loading="lazy">
+          <button class="gallery-arrow gallery-previous" type="button" data-gallery-previous aria-controls="gallery-track" aria-label="Foto anterior">←</button>
+          <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-controls="gallery-track" aria-label="Próxima foto">→</button>
+        </div>
+        <p class="gallery-position" data-gallery-position aria-live="polite">1 de 6</p>
       </div>
     </section>
 
@@ -274,6 +281,9 @@
       </div>
     </div>
   </footer>
-  <a class="floating-cta" href="https://wa.me/5511997264139?text=Ol%C3%A1!%20Conheci%20a%20Adelmo%20Barbearia%20pelo%20site%20e%20gostaria%20de%20consultar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-conversion="whatsapp" data-placement="flutuante">WhatsApp</a>
+  <a class="floating-cta" href="https://wa.me/5511997264139?text=Ol%C3%A1!%20Conheci%20a%20Adelmo%20Barbearia%20pelo%20site%20e%20gostaria%20de%20consultar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%20para%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-conversion="whatsapp" data-placement="flutuante" aria-label="Agendar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
 </body>
 </html>
