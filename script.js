@@ -21,137 +21,69 @@ document.addEventListener("keydown", (event) => {
 });
 smallScreen.addEventListener("change", () => setMenuOpen(false));
 
-const carousel = document.querySelector("[data-carousel]");
-const reviewSection = document.querySelector("#avaliacoes");
-const track = carousel.querySelector(".review-track");
-const controls = document.querySelector(".carousel-controls");
-const cards = Array.from(track.children);
-const position = controls.querySelector("[data-position]");
-const autoplayButton = controls.querySelector("[data-autoplay]");
+const heroVideo = document.querySelector(".hero-media video");
+const heroPlayback = document.querySelector(".hero-playback");
+const mobileVideo = window.matchMedia("(max-width: 690px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let timer;
-let paused = reducedMotion.matches;
+let backgroundPaused = reducedMotion.matches;
 
-function stops() {
-  const maxOffset = Math.max(0, track.scrollWidth - track.clientWidth);
-  const offsets = cards.map((card) => {
-    const offset = card.offsetLeft - cards[0].offsetLeft;
-    return offset >= maxOffset - 3 ? maxOffset : offset;
-  });
-  return [...new Set(offsets)];
-}
-
-function currentStop(offsets) {
-  return offsets.reduce((nearest, offset, index) =>
-    Math.abs(offset - track.scrollLeft) < Math.abs(offsets[nearest] - track.scrollLeft) ? index : nearest, 0);
-}
-
-function move(direction) {
-  const offsets = stops();
-  const next = (currentStop(offsets) + direction + offsets.length) % offsets.length;
-  track.scrollTo({ left: offsets[next], behavior: reducedMotion.matches ? "instant" : "smooth" });
-}
-
-function updateControls() {
-  const offsets = stops();
-  controls.hidden = offsets.length < 2;
-  position.textContent = `${currentStop(offsets) + 1} de ${offsets.length}`;
-}
-
-function stopTimer() {
-  window.clearInterval(timer);
-}
-
-function startTimer() {
-  stopTimer();
-  if (!paused && !document.hidden && !reviewSection.matches(":hover, :focus-within") && !controls.hidden) {
-    timer = window.setInterval(() => move(1), 6500);
+function playBackgroundVideo() {
+  const source = mobileVideo.matches ? "video/corte-tesoura-celular.mp4" : "video/corte-tesoura.mp4";
+  if (heroVideo.getAttribute("src") !== source) {
+    heroVideo.classList.remove("has-frame");
+    heroVideo.src = source;
   }
+  heroVideo.play().catch(() => {});
 }
 
-function updatePlayback() {
-  const label = paused ? "Iniciar rotação" : "Pausar rotação";
-  autoplayButton.textContent = paused ? "▶" : "Ⅱ";
-  autoplayButton.setAttribute("aria-label", label);
-  autoplayButton.title = label;
-  startTimer();
+function updateBackgroundControl() {
+  heroPlayback.textContent = heroVideo.paused ? "▶" : "Ⅱ";
+  heroPlayback.setAttribute("aria-label", heroVideo.paused ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo");
 }
 
-if (cards.length) {
-  controls.querySelector("[data-previous]").addEventListener("click", () => move(-1));
-  controls.querySelector("[data-next]").addEventListener("click", () => move(1));
-  autoplayButton.addEventListener("click", () => {
-    paused = !paused;
-    updatePlayback();
-  });
-  track.addEventListener("scroll", updateControls, { passive: true });
-  reviewSection.addEventListener("pointerenter", stopTimer);
-  reviewSection.addEventListener("pointerleave", startTimer);
-  reviewSection.addEventListener("focusin", stopTimer);
-  reviewSection.addEventListener("focusout", () => window.setTimeout(startTimer));
-  document.addEventListener("visibilitychange", startTimer);
-  reducedMotion.addEventListener("change", (event) => {
-    paused = event.matches;
-    updatePlayback();
-  });
-  new ResizeObserver(() => { updateControls(); startTimer(); }).observe(track);
-  updateControls();
-  updatePlayback();
-} else {
-  carousel.hidden = true;
-}
-
-const gallery = document.querySelector("#gallery-track");
-const galleryPhotos = [...gallery.querySelectorAll("img")];
-const galleryPosition = document.querySelector("[data-gallery-position]");
-let galleryIndex = 0;
-let galleryTimer;
-let touchStartX;
-
-function showGalleryPhoto(index) {
-  galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
-  galleryPhotos.forEach((photo, photoIndex) => {
-    photo.classList.toggle("is-active", photoIndex === galleryIndex);
-  });
-  galleryPosition.textContent = `${galleryIndex + 1} de ${galleryPhotos.length}`;
-}
-
-function stopGalleryTimer() {
-  window.clearInterval(galleryTimer);
-}
-
-function startGalleryTimer() {
-  stopGalleryTimer();
-  if (!reducedMotion.matches && !document.hidden && !gallery.matches(":hover, :focus-within")) {
-    galleryTimer = window.setInterval(() => showGalleryPhoto(galleryIndex + 1), 5000);
+heroVideo.addEventListener("playing", () => {
+  heroVideo.classList.add("has-frame");
+  updateBackgroundControl();
+});
+heroVideo.addEventListener("pause", updateBackgroundControl);
+heroPlayback.addEventListener("click", () => {
+  backgroundPaused = !heroVideo.paused;
+  if (backgroundPaused) heroVideo.pause();
+  else playBackgroundVideo();
+});
+mobileVideo.addEventListener("change", () => {
+  heroVideo.classList.remove("has-frame");
+  if (!backgroundPaused) playBackgroundVideo();
+});
+reducedMotion.addEventListener("change", (event) => {
+  backgroundPaused = event.matches;
+  if (backgroundPaused) {
+    heroVideo.pause();
+    heroVideo.classList.remove("has-frame");
+  } else {
+    playBackgroundVideo();
   }
-}
+});
+heroPlayback.hidden = false;
+updateBackgroundControl();
+if (!backgroundPaused) playBackgroundVideo();
 
-gallery.querySelector("[data-gallery-previous]").addEventListener("click", () => {
-  showGalleryPhoto(galleryIndex - 1);
-});
-gallery.querySelector("[data-gallery-next]").addEventListener("click", () => {
-  showGalleryPhoto(galleryIndex + 1);
-});
-gallery.addEventListener("keydown", (event) => {
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+const photoGrid = document.querySelector(".photo-grid");
+const photoViewer = document.querySelector(".photo-viewer");
+const fullPhoto = photoViewer.querySelector("img");
+
+photoGrid.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  showGalleryPhoto(galleryIndex + (event.key === "ArrowRight" ? 1 : -1));
+  fullPhoto.src = link.href;
+  fullPhoto.alt = link.querySelector("img").alt;
+  photoViewer.showModal();
 });
-gallery.addEventListener("touchstart", (event) => {
-  touchStartX = event.changedTouches[0].clientX;
-}, { passive: true });
-gallery.addEventListener("touchend", (event) => {
-  const distance = event.changedTouches[0].clientX - touchStartX;
-  if (Math.abs(distance) > 45) showGalleryPhoto(galleryIndex + (distance < 0 ? 1 : -1));
-}, { passive: true });
-gallery.addEventListener("pointerenter", stopGalleryTimer);
-gallery.addEventListener("pointerleave", startGalleryTimer);
-gallery.addEventListener("focusin", stopGalleryTimer);
-gallery.addEventListener("focusout", () => window.setTimeout(startGalleryTimer));
-document.addEventListener("visibilitychange", startGalleryTimer);
-reducedMotion.addEventListener("change", startGalleryTimer);
-startGalleryTimer();
+
+photoViewer.addEventListener("click", (event) => {
+  if (event.target === photoViewer) photoViewer.close();
+});
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("[data-conversion]");
