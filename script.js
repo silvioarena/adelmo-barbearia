@@ -22,12 +22,16 @@ document.addEventListener("keydown", (event) => {
 smallScreen.addEventListener("change", () => setMenuOpen(false));
 
 const heroVideo = document.querySelector(".hero-media video");
-const heroPlayback = document.querySelector(".hero-playback");
 const mobileVideo = window.matchMedia("(max-width: 690px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let backgroundPaused = reducedMotion.matches;
 
-function playBackgroundVideo() {
+function updateBackgroundVideo() {
+  if (reducedMotion.matches) {
+    heroVideo.pause();
+    heroVideo.classList.remove("has-frame");
+    return;
+  }
+
   const source = mobileVideo.matches ? "video/corte-tesoura-celular.mp4" : "video/corte-tesoura.mp4";
   if (heroVideo.getAttribute("src") !== source) {
     heroVideo.classList.remove("has-frame");
@@ -36,37 +40,102 @@ function playBackgroundVideo() {
   heroVideo.play().catch(() => {});
 }
 
-function updateBackgroundControl() {
-  heroPlayback.textContent = heroVideo.paused ? "▶" : "Ⅱ";
-  heroPlayback.setAttribute("aria-label", heroVideo.paused ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo");
-}
-
 heroVideo.addEventListener("playing", () => {
   heroVideo.classList.add("has-frame");
-  updateBackgroundControl();
 });
-heroVideo.addEventListener("pause", updateBackgroundControl);
-heroPlayback.addEventListener("click", () => {
-  backgroundPaused = !heroVideo.paused;
-  if (backgroundPaused) heroVideo.pause();
-  else playBackgroundVideo();
-});
-mobileVideo.addEventListener("change", () => {
-  heroVideo.classList.remove("has-frame");
-  if (!backgroundPaused) playBackgroundVideo();
-});
-reducedMotion.addEventListener("change", (event) => {
-  backgroundPaused = event.matches;
-  if (backgroundPaused) {
-    heroVideo.pause();
-    heroVideo.classList.remove("has-frame");
-  } else {
-    playBackgroundVideo();
+mobileVideo.addEventListener("change", updateBackgroundVideo);
+reducedMotion.addEventListener("change", updateBackgroundVideo);
+updateBackgroundVideo();
+
+const reviewsCarousel = document.querySelector(".reviews-carousel");
+const reviewTrack = reviewsCarousel.querySelector(".review-list");
+const reviewCards = [...reviewTrack.children];
+const reviewControls = reviewsCarousel.querySelector(".review-controls");
+const reviewPages = reviewControls.querySelector(".review-pages");
+const reviewPosition = reviewControls.querySelector(".review-position");
+let reviewPageOffsets = [];
+let reviewCardsPerPage = 0;
+let currentReviewPage = 0;
+let requestedReviewPage = null;
+let reviewScrollTimer;
+
+function nearestReviewIndex(offsets) {
+  return offsets.reduce((nearest, offset, index) =>
+    Math.abs(offset - reviewTrack.scrollLeft) < Math.abs(offsets[nearest] - reviewTrack.scrollLeft) ? index : nearest, 0);
+}
+
+function updateReviewPosition() {
+  requestedReviewPage = null;
+  currentReviewPage = nearestReviewIndex(reviewPageOffsets);
+  const first = nearestReviewIndex(reviewCards.map((card) => card.offsetLeft));
+  const last = Math.min(first + reviewCardsPerPage, reviewCards.length);
+  const range = first + 1 === last ? String(last) : `${first + 1}–${last}`;
+  const label = `${range} de ${reviewCards.length} depoimentos`;
+  if (reviewPosition.textContent !== label) reviewPosition.textContent = label;
+  [...reviewPages.children].forEach((button, index) => {
+    if (index === currentReviewPage) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  });
+}
+
+function goToReviewPage(index, instant = false) {
+  requestedReviewPage = index;
+  const left = reviewPageOffsets[index];
+  if (Math.abs(reviewTrack.scrollLeft - left) < 1) {
+    updateReviewPosition();
+    return;
   }
+  reviewTrack.scrollTo({ left, behavior: instant || reducedMotion.matches ? "instant" : "smooth" });
+}
+
+function moveReviews(direction) {
+  const from = requestedReviewPage ?? currentReviewPage;
+  const next = from + direction;
+  const count = reviewPageOffsets.length;
+  goToReviewPage((next + count) % count, next < 0 || next >= count);
+}
+
+function measureReviewPages() {
+  reviewCardsPerPage = Number(getComputedStyle(reviewTrack).getPropertyValue("--reviews-per-page"));
+  const maxScroll = reviewTrack.scrollWidth - reviewTrack.clientWidth;
+  reviewPageOffsets = reviewCards
+    .filter((_, index) => index % reviewCardsPerPage === 0)
+    .map((card) => Math.min(card.offsetLeft, maxScroll));
+
+  if (reviewPages.children.length !== reviewPageOffsets.length) {
+    const buttons = reviewPageOffsets.map((_, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "review-page";
+      button.setAttribute("aria-controls", reviewTrack.id);
+      button.setAttribute("aria-label", `Página ${index + 1} de ${reviewPageOffsets.length}`);
+      button.addEventListener("click", () => goToReviewPage(index));
+      return button;
+    });
+    reviewPages.replaceChildren(...buttons);
+  }
+  reviewControls.hidden = reviewPageOffsets.length < 2;
+  updateReviewPosition();
+}
+
+reviewControls.querySelector("[data-review-prev]").addEventListener("click", () => moveReviews(-1));
+reviewControls.querySelector("[data-review-next]").addEventListener("click", () => moveReviews(1));
+if ("onscrollend" in reviewTrack) {
+  reviewTrack.addEventListener("scrollend", updateReviewPosition);
+} else {
+  reviewTrack.addEventListener("scroll", () => {
+    window.clearTimeout(reviewScrollTimer);
+    reviewScrollTimer = window.setTimeout(updateReviewPosition, 140);
+  }, { passive: true });
+}
+reviewTrack.addEventListener("keydown", (event) => {
+  if (event.target !== reviewTrack || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  moveReviews(event.key === "ArrowRight" ? 1 : -1);
 });
-heroPlayback.hidden = false;
-updateBackgroundControl();
-if (!backgroundPaused) playBackgroundVideo();
+reviewsCarousel.classList.add("is-ready");
+measureReviewPages();
+new ResizeObserver(measureReviewPages).observe(reviewTrack);
 
 const photoGrid = document.querySelector(".photo-grid");
 const photoViewer = document.querySelector(".photo-viewer");
