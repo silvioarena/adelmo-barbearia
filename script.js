@@ -53,11 +53,32 @@ const reviewCards = [...reviewTrack.children];
 const reviewControls = reviewsCarousel.querySelector(".review-controls");
 const reviewPages = reviewControls.querySelector(".review-pages");
 const reviewPosition = reviewControls.querySelector(".review-position");
+const reviewPlayback = reviewControls.querySelector("[data-review-playback]");
 let reviewPageOffsets = [];
 let reviewCardsPerPage = 0;
 let currentReviewPage = 0;
 let requestedReviewPage = null;
 let reviewScrollTimer;
+let reviewRotationTimer;
+let reviewInView = false;
+let reviewHovered = false;
+let reviewsRotating = !reducedMotion.matches;
+
+function scheduleReviewRotation() {
+  window.clearTimeout(reviewRotationTimer);
+  if (!reviewsRotating || !reviewInView || reviewHovered || document.hidden || reviewControls.hidden) return;
+  reviewRotationTimer = window.setTimeout(() => moveReviews(1), 7000);
+}
+
+function setReviewRotation(rotating) {
+  reviewsRotating = rotating;
+  reviewPlayback.textContent = rotating ? "Ⅱ" : "▶";
+  const label = rotating ? "Pausar rotação dos depoimentos" : "Iniciar rotação dos depoimentos";
+  reviewPlayback.setAttribute("aria-label", label);
+  reviewPlayback.title = label;
+  reviewPosition.setAttribute("aria-live", rotating ? "off" : "polite");
+  scheduleReviewRotation();
+}
 
 function nearestReviewIndex(offsets) {
   return offsets.reduce((nearest, offset, index) =>
@@ -76,6 +97,7 @@ function updateReviewPosition() {
     if (index === currentReviewPage) button.setAttribute("aria-current", "true");
     else button.removeAttribute("aria-current");
   });
+  scheduleReviewRotation();
 }
 
 function goToReviewPage(index, instant = false) {
@@ -120,6 +142,29 @@ function measureReviewPages() {
 
 reviewControls.querySelector("[data-review-prev]").addEventListener("click", () => moveReviews(-1));
 reviewControls.querySelector("[data-review-next]").addEventListener("click", () => moveReviews(1));
+reviewPlayback.addEventListener("click", () => setReviewRotation(!reviewsRotating));
+reviewsCarousel.addEventListener("focusin", (event) => {
+  if (event.target !== reviewPlayback) setReviewRotation(false);
+});
+reviewTrack.addEventListener("pointerdown", () => setReviewRotation(false));
+reviewsCarousel.addEventListener("pointerenter", (event) => {
+  if (event.pointerType !== "mouse") return;
+  reviewHovered = true;
+  scheduleReviewRotation();
+});
+reviewsCarousel.addEventListener("pointerleave", (event) => {
+  if (event.pointerType !== "mouse") return;
+  reviewHovered = false;
+  scheduleReviewRotation();
+});
+document.addEventListener("visibilitychange", scheduleReviewRotation);
+reducedMotion.addEventListener("change", (event) => {
+  if (event.matches) setReviewRotation(false);
+});
+new IntersectionObserver(([entry]) => {
+  reviewInView = entry.intersectionRatio >= 0.35;
+  scheduleReviewRotation();
+}, { threshold: 0.35 }).observe(reviewTrack);
 if ("onscrollend" in reviewTrack) {
   reviewTrack.addEventListener("scrollend", updateReviewPosition);
 } else {
@@ -134,6 +179,7 @@ reviewTrack.addEventListener("keydown", (event) => {
   moveReviews(event.key === "ArrowRight" ? 1 : -1);
 });
 reviewsCarousel.classList.add("is-ready");
+setReviewRotation(reviewsRotating);
 measureReviewPages();
 new ResizeObserver(measureReviewPages).observe(reviewTrack);
 
