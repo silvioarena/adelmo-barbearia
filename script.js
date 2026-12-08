@@ -21,6 +21,12 @@ document.addEventListener("keydown", (event) => {
 });
 smallScreen.addEventListener("change", () => setMenuOpen(false));
 
+const masthead = document.querySelector(".masthead");
+const compactHeader = document.querySelector(".compact-header");
+new IntersectionObserver(([entry]) => {
+  compactHeader.classList.toggle("is-visible", entry.boundingClientRect.bottom <= 0);
+}).observe(masthead);
+
 const heroVideo = document.querySelector(".hero-media video");
 const mobileVideo = window.matchMedia("(max-width: 690px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
