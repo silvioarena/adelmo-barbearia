@@ -15,7 +15,7 @@
   }));
 
   const markCurrent = () => {
-    let current = 0;
+    let current = -1;
     targets.forEach((target, index) => {
       if (target && target.getBoundingClientRect().top <= 150) current = index;
     });
@@ -25,5 +25,6 @@
     });
   };
   window.addEventListener('scroll', markCurrent, { passive: true });
+  window.addEventListener('resize', markCurrent);
   markCurrent();
 })();

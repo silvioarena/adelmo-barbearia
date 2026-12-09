@@ -8,6 +8,6 @@ document.addEventListener("click", (event) => {
     event: action === "whatsapp" ? "click_whatsapp" : "adelmo_" + action,
     placement: link.dataset.placement || "blog",
     page_section: "blog",
-    article_slug: "barbearia-jardim-guanabara-jundiai"
+    article_slug: window.location.pathname.split("/")[2]
   });
 });
