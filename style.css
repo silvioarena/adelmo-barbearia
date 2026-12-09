@@ -222,8 +222,9 @@ address { font-style: normal; border-left: 3px solid var(--red); padding-left: 1
 .final-cta { text-align: center; }
 .final-cta .wrap { max-width: 790px; }
 .final-cta .button { margin-top: 8px; }
-.site-footer { background: var(--ink); color: var(--white); padding: 34px 0 22px; }
-.footer-grid { display: grid; grid-template-columns: 1.32fr .82fr 1fr 1fr; align-items: start; gap: 25px; padding-bottom: 22px; }
+.site-footer { --footer-columns: 1.32fr .82fr 1fr 1fr; background: var(--ink); color: var(--white); padding: 34px 0 22px; }
+.footer-grid, .footer-bottom { display: grid; grid-template-columns: var(--footer-columns); column-gap: 25px; }
+.footer-grid { align-items: start; row-gap: 25px; padding-bottom: 22px; }
 .footer-grid > div:first-child .brand { margin-block: -16px -10px; }
 .footer-grid h2 { font: 700 1.25rem/1.2 var(--label); letter-spacing: 0; margin: 10px 0 12px; }
 .footer-grid p, .footer-nav { color: #dedee8; font-size: .91rem; }
@@ -232,13 +233,17 @@ address { font-style: normal; border-left: 3px solid var(--red); padding-left: 1
 .footer-instagram { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--white); font-size: .91rem; font-weight: 700; text-decoration: none; }
 .footer-instagram:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .footer-instagram svg { flex: none; width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: linear-gradient(35deg, #de6d22 0%, #c72d73 50%, #683ab7 100%); }
-.footer-bottom { border-top: 1px solid #555f78; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 115px; }
-.developer-credit { color: var(--white); display: inline-flex; gap: 10px; align-items: center; font-size: .86rem; white-space: nowrap; text-decoration: none; }
-.developer-mark { position: relative; display: block; width: 72px; height: 42px; overflow: hidden; }
-.developer-mark img { position: absolute; top: 50%; left: 50%; width: 101px; height: 101px; max-width: none; transform: translate(-50%, -47%); }
+.footer-bottom { border-top: 1px solid #555f78; padding-top: 16px; align-items: center; }
+.footer-bottom small { grid-column: 1 / -2; }
+.developer-credit { grid-column: -2 / -1; justify-self: start; display: inline-flex; gap: 16px; align-items: center; color: #c4cee0; font-size: .86rem; white-space: nowrap; text-decoration: none; }
+.developer-mark { position: relative; display: block; width: 62px; height: 36px; overflow: hidden; }
+.developer-mark img { position: absolute; top: 50%; left: 50%; width: 86px; height: 86px; max-width: none; transform: translate(-50%, -47%); }
 .floating-cta { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid #10331f40; border-radius: 28px; font-weight: 700; text-decoration: none; box-shadow: 0 5px 20px #0c142833; }
 .floating-cta svg { width: 21px; height: 21px; flex: none; }
 
+@media (max-width: 1400px) {
+  .site-footer { padding-bottom: 78px; }
+}
 @media (max-width: 1050px) {
   .masthead { --masthead-expanded-height: 131px; }
   .wrap { width: calc(100% - 48px); }
@@ -249,7 +254,7 @@ address { font-style: normal; border-left: 3px solid var(--red); padding-left: 1
   .primary-nav .button { grid-column: 1 / -1; justify-self: start; }
   .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .review-list { --reviews-per-page: 2; }
-  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .site-footer { --footer-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 690px) {
   .wrap { width: calc(100% - 36px); }
@@ -276,10 +281,10 @@ address { font-style: normal; border-left: 3px solid var(--red); padding-left: 1
   .review-list { --reviews-per-page: 1; }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .map { height: 325px; }
-  .site-footer { padding-bottom: 78px; }
   .footer-grid { gap: 14px; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
-  .footer-bottom { align-items: flex-start; flex-direction: column; padding-right: 0; }
+  .footer-bottom { grid-template-columns: 1fr; row-gap: 10px; }
+  .footer-bottom small, .developer-credit { grid-column: 1; }
 }
 @media (max-width: 365px) {
   .header-inner { width: calc(100% - 20px); }
