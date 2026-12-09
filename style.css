@@ -234,8 +234,8 @@ address { font-style: normal; border-left: 3px solid var(--red); padding-left: 1
 .footer-instagram svg { flex: none; width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: linear-gradient(35deg, #de6d22 0%, #c72d73 50%, #683ab7 100%); }
 .footer-bottom { border-top: 1px solid #555f78; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 115px; }
 .developer-credit { color: var(--white); display: inline-flex; gap: 10px; align-items: center; font-size: .86rem; white-space: nowrap; text-decoration: none; }
-.developer-mark { position: relative; display: block; width: 80px; height: 46px; overflow: hidden; }
-.developer-mark img { position: absolute; top: 50%; left: 50%; width: 112px; height: 112px; max-width: none; transform: translate(-50%, -47%); }
+.developer-mark { position: relative; display: block; width: 72px; height: 42px; overflow: hidden; }
+.developer-mark img { position: absolute; top: 50%; left: 50%; width: 101px; height: 101px; max-width: none; transform: translate(-50%, -47%); }
 .floating-cta { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid #10331f40; border-radius: 28px; font-weight: 700; text-decoration: none; box-shadow: 0 5px 20px #0c142833; }
 .floating-cta svg { width: 21px; height: 21px; flex: none; }
 
