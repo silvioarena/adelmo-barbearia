@@ -16,7 +16,7 @@
   --label: "PT Sans Narrow", "Arial Narrow", sans-serif;
   --body: Lato, Arial, sans-serif;
   --stripe: repeating-linear-gradient(135deg, var(--red) 0 9px, var(--cream) 9px 18px, var(--blue) 18px 27px, var(--cream) 27px 36px);
-  --masthead-compact-height: 38px;
+  --masthead-compact-height: 64px;
   scroll-padding-top: calc(var(--masthead-compact-height) + 16px);
 }
 * { box-sizing: border-box; }
@@ -65,7 +65,7 @@ button, summary { cursor: pointer; }
 .brand img { width: 100%; height: auto; }
 .masthead .brand {
   transform-origin: 6.8% center;
-  transform: scale(calc(1 - 0.7 * var(--masthead-progress)));
+  transform: scale(calc(1 - 0.58 * var(--masthead-progress)));
 }
 .masthead :is(.primary-nav, .menu-toggle) { opacity: max(0, calc(1 - 2 * var(--masthead-progress))); }
 .masthead.is-compact :is(.primary-nav, .menu-toggle) { visibility: hidden; pointer-events: none; }

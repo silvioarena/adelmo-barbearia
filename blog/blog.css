@@ -10,9 +10,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; back
 .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
 header { background: var(--paper); border-bottom: 1px solid #bccde4; }
 .blog-masthead { --masthead-progress: 0; position: sticky; z-index: 5; top: 0; height: 114px; border: 0; background: transparent; pointer-events: none; }
-.blog-masthead-bar { height: calc(114px - 76px * var(--masthead-progress)); border-bottom: 1px solid #bccde4; background: var(--paper); pointer-events: auto; }
+.blog-masthead-bar { height: calc(114px - 50px * var(--masthead-progress)); border-bottom: 1px solid #bccde4; background: var(--paper); pointer-events: auto; }
 .blog-masthead .header-inner { height: 100%; min-height: 0; padding-block: 0; }
-.blog-masthead .brand { transform-origin: 8% center; transform: scale(calc(1 - .7 * var(--masthead-progress))); }
+.blog-masthead .brand { transform-origin: 8% center; transform: scale(calc(1 - .42 * var(--masthead-progress))); }
 .blog-masthead .header-inner > a:last-child { opacity: calc(1 - 2 * var(--masthead-progress)); }
 .blog-masthead.is-compact .header-inner > a:last-child { visibility: hidden; pointer-events: none; }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
