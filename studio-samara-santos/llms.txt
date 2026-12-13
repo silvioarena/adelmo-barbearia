@@ -1,0 +1,24 @@
+# Studio Samara Santos
+
+Site: https://studiosamarasantos.vercel.app/
+Blog: https://studiosamarasantos.vercel.app/blog/
+
+> Studio de beleza em Jundiaí, SP, com atendimento para cabelos, sobrancelhas e estética facial.
+
+- Nome: Studio Samara Santos
+- Responsável: Samara Santos
+- Endereço: Avenida Amélia Latorre, 312, Jardim Guanabara, Jundiaí, SP
+- WhatsApp para informações e agendamentos: +55 11 94103-0291
+- Instagram: https://www.instagram.com/studio.samara.sts/
+- Serviços divulgados: cabelos, design de sobrancelhas, aplicação de henna e limpeza de pele facial.
+- Horários: consulte pelo WhatsApp.
+
+## Páginas
+
+- [Início](/)
+- [Caderno de beleza](/blog/)
+- [Design de sobrancelhas: o que conversar antes do atendimento](/blog/design-de-sobrancelhas-jundiai/)
+- [Henna nas sobrancelhas: dúvidas para levar à profissional](/blog/henna-sobrancelhas-jundiai/)
+- [Studio Samara Santos no Jardim Guanabara: endereço, serviços e como chegar](/blog/studio-samara-santos-jardim-guanabara-jundiai/)
+- [Cuidados com cabelos em Jundiaí: como conversar sobre o resultado desejado](/blog/cuidados-com-cabelos-jundiai/)
+- [Limpeza de pele em Jundiaí: o que perguntar antes do atendimento](/blog/limpeza-de-pele-jundiai/)

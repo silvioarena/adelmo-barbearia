@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+  <title id="title">Linhas abstratas em tons rosados</title>
+  <rect width="960" height="480" fill="#e8c3c4"/>
+  <g fill="none" stroke-width="1.5">
+    <ellipse cx="545" cy="250" rx="205" ry="355" transform="rotate(28 545 250)" stroke="#9b7880"/>
+    <ellipse cx="645" cy="305" rx="205" ry="355" transform="rotate(28 645 305)" stroke="#fff"/>
+    <ellipse cx="750" cy="360" rx="205" ry="355" transform="rotate(28 750 360)" stroke="#b18d95"/>
+  </g>
+</svg>
