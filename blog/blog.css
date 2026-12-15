@@ -210,3 +210,4 @@ main > p:not(.eyebrow) { max-width: 55ch; margin: 20px 0 28px; }
 @media (max-width: 600px) {
   .fade-height-guide ul { grid-template-columns: 1fr; gap: 8px; }
 }
+.post-card[href="degrade-baixo-medio-alto-jundiai/"] img { object-position: center top; }

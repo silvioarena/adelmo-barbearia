@@ -14,3 +14,5 @@ Use a estrutura compartilhada de blog/blog.css. Preserve título, introdução, 
 Distribua as fotos ao longo do artigo junto aos trechos correspondentes. Use uma foto principal que explique a pauta, preserve o cabelo e os detalhes relevantes no enquadramento e mantenha as legendas próximas. Use desenhos explicativos quando ajudarem, identificando-os como esquemas.
 
 Gere uma prévia completa em localhost com o mesmo HTML e CSS da publicação. Só publique a versão aprovada visualmente pelo Silvio. Qualquer alteração no conteúdo, fotos, modelo ou estilos invalida a aprovação e exige nova revisão. Confira desktop e celular.
+
+Para capas do blog, escolha fotos distintas e relacionadas a cada pauta. Confira a lista de artigos lado a lado e preserve o cabelo no recorte.
