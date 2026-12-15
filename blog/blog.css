@@ -163,3 +163,33 @@ main > p:not(.eyebrow) { max-width: 55ch; margin: 20px 0 28px; }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.article-page) { scroll-behavior: smooth; }
 }
+
+/* Guia visual de alturas do degradê */
+.fade-guide {
+  grid-area: photo;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #b7c8e0;
+  border-radius: 10px;
+  background: var(--navy);
+}
+.fade-guide .fade-guide-photo { display: flex; flex-direction: column; min-width: 0; background: #f8fbff; }
+.fade-guide-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; }
+.fade-guide .fade-guide-photo figcaption { margin: 0; padding: 10px 14px; color: #435575; font-size: .8rem; line-height: 1.45; }
+.fade-guide-details { padding: clamp(20px, 3vw, 32px); color: #fff; }
+.article .fade-guide-details h2 { margin: 0 0 16px; color: #fff; font-size: clamp(1.65rem, 2.6vw, 2.25rem); }
+.fade-guide-details .fade-levels { margin: 0; padding: 0; list-style: none; }
+.fade-guide-details .fade-levels > li { padding: 11px 0; border-top: 1px solid #62739b; }
+.fade-guide-details .fade-levels strong { display: block; color: #fff; font-weight: 700; font-size: 1.05rem; }
+.fade-guide-details .fade-levels span { display: block; margin: 3px 0 0; color: #e1e9f8; font-size: .94rem; line-height: 1.5; }
+.article-copy .article-related { margin-top: 18px; }
+@media (max-width: 600px) {
+  .fade-guide { grid-template-columns: minmax(0, 1fr); }
+  .fade-guide-photo img { max-height: 380px; aspect-ratio: 4 / 3; object-position: center 30%; }
+  .fade-guide-details { padding: 20px; }
+}
+.fade-guide-details .fade-levels > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 10px; padding: 8px 0; }
+.fade-diagram { display: block; width: 48px; height: 51px; }
+.article .fade-guide-details .diagram-note { margin: 10px 0 0; color: #c2d2ed; font-size: .75rem; line-height: 1.4; }
