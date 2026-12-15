@@ -379,13 +379,14 @@ h1,h2,h3{text-wrap:balance}
 .article-photo--editorial figcaption{padding-top:8px;color:var(--muted);font-size:12px}
 
 /* A foto do studio introduz o site; no celular, texto e foto ficam separados. */
-.hero{max-width:none;min-height:710px;margin:0;padding:98px max(8vw,calc((100vw - 1240px)/2)) 110px;display:flex;align-items:center;isolation:isolate;background:#f8f5f3}
+.hero{max-width:none;min-height:710px;margin:0;padding:98px max(8vw,calc((100vw - 1240px)/2)) 110px;display:flex;align-items:center;isolation:isolate;background:#f2e3e4}
 .hero-copy{max-width:600px;padding:0}
-.hero-art{position:absolute;inset:0 0 0 35%;z-index:-3;width:auto;height:auto;margin:0;overflow:hidden;background:#e3d2d2}
+.hero .kicker{color:#92515d}
+.hero-art{position:absolute;inset:0 0 0 27%;z-index:-3;width:auto;height:auto;margin:0;overflow:hidden;background:#e3d2d2}
 .hero-photo{width:100%;height:100%;margin:0;overflow:hidden}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:56% 50%;box-shadow:none}
 .hero-photo-blur{position:absolute;inset:0 29% 0 0;z-index:-2;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);mask-image:linear-gradient(90deg,#000 54%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 54%,transparent 100%)}
-.hero-photo-tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f8f5f3 0%,rgba(248,245,243,.98) 32%,rgba(248,245,243,.89) 45%,rgba(248,245,243,.28) 68%,transparent 82%)}
+.hero-photo-tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f2e3e4 0%,rgba(242,227,228,.96) 30%,rgba(242,227,228,.75) 45%,rgba(242,227,228,.2) 68%,transparent 84%)}
 .hero-footer{left:max(8vw,calc((100vw - 1240px)/2));right:max(8vw,calc((100vw - 1240px)/2));z-index:1;border-color:rgba(72,48,55,.25);color:#453a3c}
 
 /* Na localização, a foto de cabelo tem um quadro próprio. */
@@ -411,7 +412,7 @@ h1,h2,h3{text-wrap:balance}
 .location-feature .location-actions a:focus-visible{outline:3px solid #251d20;outline-offset:3px}
 .location .location-map{grid-column:auto;width:100%;max-width:1240px;margin:0 auto;padding:42px 0 80px;background:transparent}
 @media(max-width:1050px){
-  .hero{min-height:0;padding:60px 24px 46px;display:flex;flex-direction:column;align-items:stretch;gap:28px}
+  .hero{min-height:0;padding:60px 24px 46px;display:flex;flex-direction:column;align-items:stretch;gap:28px;background:#f8f5f3}
   .hero-art{position:relative;inset:auto;z-index:auto;width:100%;height:440px;margin:0}
   .hero-photo{width:100%;height:100%}
   .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:56% 46%}
