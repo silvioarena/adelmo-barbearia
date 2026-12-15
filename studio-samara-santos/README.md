@@ -14,7 +14,7 @@ Site institucional estático com blog em `blog/`, pronto para Vercel no domínio
 
 - `image/` reúne logotipos transparentes, retrato da Samara, fotos do studio e resultados finalizados de cabelo.
 - A foto de antes compartilhada não é usada no site.
-- A galeria combina uma foto vertical de corte finalizado e duas fotos horizontais do espaço, sem recortes das imagens. A abertura usa outro resultado final; o blog mostra cachos iluminados. As avaliações priorizam os relatos, sem repetir imagens do ambiente.
+- A abertura usa o resultado original de cabelo longo. A galeria mostra três resultados finais de cabelo e duas fotos do espaço, sem recortes das imagens; no celular, os resultados deslizam horizontalmente. As avaliações priorizam os relatos, sem repetir imagens do ambiente.
 - Os artigos de sobrancelhas e henna usam cartões de texto enquanto não houver fotografias reais desses atendimentos.
 - O endereço foi conferido no perfil do Google. Horários e telefone aguardam confirmação direta da Samara; o número usado no site fica em `config.js`.
 - As avaliações em `index.html` são trechos de relatos públicos conferidos no perfil Google do espaço. A nota agregada não aparece no site porque o perfil também contém avaliações sobre a Adelmo Barbearia. Novos depoimentos e prints podem ser incluídos manualmente após conferência.

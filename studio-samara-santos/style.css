@@ -318,3 +318,19 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:700px){.portfolio-grid{grid-template-columns:1fr;gap:26px}.portfolio-card-portrait{grid-row:auto;width:min(100%,460px)}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-brand-block{grid-column:1/-1}}
 @media(max-width:560px){.hero-photo{width:100%}.portfolio-card img,.portfolio-card-tall img{height:auto;aspect-ratio:auto}.portfolio-card figcaption{padding:10px 2px 0}.footer-brand-block .footer-logo{width:210px;height:100px}}
 @media(max-width:390px){.footer-grid{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}}
+
+/* Galeria: resultados lado a lado, seguidos pelas fotos do espaço. */
+.portfolio.section{padding-top:78px;padding-bottom:88px}
+.portfolio .section-head{margin-bottom:32px}
+.portfolio-gallery{max-width:1240px;margin:0 auto}
+.portfolio-gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #d8c6c7}
+.portfolio-gallery-heading h3{margin:0;font:500 clamp(24px,2.6vw,32px)/1.2 var(--serif)}
+.portfolio-gallery-heading p{margin:0;color:#6d5e61;font-size:13px}
+.portfolio-gallery-heading--space{margin-top:48px}
+.portfolio-results,.portfolio-space{display:grid;align-items:start;gap:22px}
+.portfolio-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portfolio-space{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portfolio-results .portfolio-card,.portfolio-space .portfolio-card{width:100%;max-width:none;grid-row:auto;align-self:start}
+.portfolio-results .portfolio-card img,.portfolio-space .portfolio-card img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto}
+.portfolio-results .portfolio-card figcaption,.portfolio-space .portfolio-card figcaption{padding:10px 1px 0;font:500 17px/1.35 var(--serif)}
+@media(max-width:700px){.portfolio.section{padding-top:62px;padding-bottom:70px}.portfolio-gallery-heading{display:block}.portfolio-gallery-heading p{margin-top:5px}.portfolio-results{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,78%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1px;padding-bottom:14px}.portfolio-results .portfolio-card{scroll-snap-align:start}.portfolio-space{grid-template-columns:1fr;gap:22px}.portfolio-gallery-heading--space{margin-top:32px}}
