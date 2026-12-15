@@ -378,39 +378,56 @@ h1,h2,h3{text-wrap:balance}
 .article-photo--editorial img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
 .article-photo--editorial figcaption{padding-top:8px;color:var(--muted);font-size:12px}
 
-/* Localização: marca real em destaque, com transição suave no desktop. */
-.location.section{display:block;padding:0;background:#f2e3e4}
-.location-feature{position:relative;isolation:isolate;min-height:780px;display:flex;align-items:center;overflow:hidden;padding:56px max(8vw,calc((100vw - 1240px)/2))}
-.location-feature .location-photo{position:absolute;inset:0 0 0 35%;z-index:-3;min-height:0;margin:0;overflow:hidden;background:#e3d2d2}
-.location-feature .location-photo img{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:56% 50%}
-.location-photo-blur{position:absolute;inset:0 29% 0 0;z-index:-2;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);mask-image:linear-gradient(90deg,#000 54%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 54%,transparent 100%)}
-.location-photo-tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f2e3e4 0%,rgba(242,227,228,.98) 32%,rgba(242,227,228,.89) 45%,rgba(242,227,228,.28) 68%,transparent 82%)}
-.location-content{width:min(690px,55vw);padding:28px 0}
+/* A foto do studio introduz o site; no celular, texto e foto ficam separados. */
+.hero{max-width:none;min-height:710px;margin:0;padding:98px max(8vw,calc((100vw - 1240px)/2)) 110px;display:flex;align-items:center;isolation:isolate;background:#f8f5f3}
+.hero-copy{max-width:600px;padding:0}
+.hero-art{position:absolute;inset:0 0 0 35%;z-index:-3;width:auto;height:auto;margin:0;overflow:hidden;background:#e3d2d2}
+.hero-photo{width:100%;height:100%;margin:0;overflow:hidden}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:56% 50%;box-shadow:none}
+.hero-photo-blur{position:absolute;inset:0 29% 0 0;z-index:-2;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);mask-image:linear-gradient(90deg,#000 54%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 54%,transparent 100%)}
+.hero-photo-tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f8f5f3 0%,rgba(248,245,243,.98) 32%,rgba(248,245,243,.89) 45%,rgba(248,245,243,.28) 68%,transparent 82%)}
+.hero-footer{left:max(8vw,calc((100vw - 1240px)/2));right:max(8vw,calc((100vw - 1240px)/2));z-index:1;border-color:rgba(72,48,55,.25);color:#453a3c}
+
+/* Na localização, a foto de cabelo tem um quadro próprio. */
+.location.section{display:block;padding:100px max(8vw,50px) 0;background:#f2e3e4}
+.location-feature{position:static;isolation:auto;max-width:1240px;min-height:0;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(42px,6vw,95px);align-items:center;overflow:visible;padding:0}
+.location-feature .location-photo{position:relative;inset:auto;z-index:auto;min-height:0;width:min(100%,470px);height:auto;margin:0;overflow:visible;background:transparent}
+.location-feature .location-photo img{display:block;width:100%;height:560px;min-height:0;max-height:none;object-fit:cover;object-position:center 44%;background:#e3d2d2}
+.location-feature .location-photo figcaption{margin-top:10px;color:#604b50;font:500 15px/1.4 var(--serif)}
+.location-feature .location-photo figcaption span{display:inline;margin-left:8px;color:#92515d;font:600 10px/1.4 var(--sans)}
+.location-content{width:100%;padding:0}
 .location-eyebrow{margin:0 0 25px;color:#935461;font-size:13px;font-weight:700;letter-spacing:.05em}
-.location .location-content h2{max-width:650px;margin:0;font:500 clamp(56px,5vw,76px)/1.06 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+.location .location-content h2{max-width:650px;margin:0;font:500 clamp(48px,4.4vw,66px)/1.06 var(--serif);letter-spacing:-.045em;text-wrap:balance}
 .location .location-intro{max-width:530px;margin:27px 0 31px;color:#5d4a50;font-size:17px;line-height:1.65}
 .location .location-content address{max-width:520px;padding:19px 0;margin:0;border-top:1px solid #bda1a8;border-bottom:1px solid #bda1a8;color:#251d20;font-size:17px;font-style:normal;line-height:1.6}
 .location-content address strong{font-weight:700}
 .location .parking-note{max-width:520px;margin:18px 0 27px;color:#5d4a50;font-size:14px;line-height:1.5}
 .location-feature .location-actions{display:flex;flex-wrap:wrap;gap:11px}
 .location-feature .location-actions a{min-height:49px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid #935461;border-radius:3px;text-decoration:none;font-size:14px;font-weight:700;transition:background .15s,color .15s}
-.location-feature .location-actions a[data-conversion="whatsapp"],.location-feature .location-actions a[data-conversion="whatsapp"]:hover{background:#935461;border-color:#935461;color:#fff}
-.location-feature .location-actions a[data-conversion="whatsapp"]:hover{background:#7e4652;border-color:#7e4652}
+.location-feature .location-actions a[data-conversion="whatsapp"]{background:#25d366;border-color:#25d366;color:#fff}
+.location-feature .location-actions a[data-conversion="whatsapp"]:hover{background:#20bd5a;border-color:#20bd5a}
 .location-feature .location-actions .button-outline{background:rgba(242,227,228,.68);color:#251d20}
 .location-feature .location-actions .button-outline:hover{background:#fff;color:#251d20}
 .location-feature .location-actions a:focus-visible{outline:3px solid #251d20;outline-offset:3px}
-.location .location-map{grid-column:auto;width:100%;max-width:1288px;margin:0 auto;padding:40px 24px 80px;background:transparent}
-@media(max-width:900px){
-  .location-feature{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}
-  .location-feature .location-photo{position:relative;inset:auto;z-index:auto;width:100%;height:330px}
-  .location-feature .location-photo img{object-position:58% 46%}
-  .location-photo-blur,.location-photo-tint{display:none}
-  .location-content{width:auto;padding:42px 24px 34px}
+.location .location-map{grid-column:auto;width:100%;max-width:1240px;margin:0 auto;padding:42px 0 80px;background:transparent}
+@media(max-width:1050px){
+  .hero{min-height:0;padding:60px 24px 46px;display:flex;flex-direction:column;align-items:stretch;gap:28px}
+  .hero-art{position:relative;inset:auto;z-index:auto;width:100%;height:440px;margin:0}
+  .hero-photo{width:100%;height:100%}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:56% 46%}
+  .hero-photo-blur,.hero-photo-tint{display:none}
+  .hero-footer{position:static;left:auto;right:auto;margin:0;padding-top:14px}
+  .location.section{padding:70px 24px 0}
+  .location-feature{grid-template-columns:1fr;gap:34px}
+  .location-feature .location-photo{width:min(100%,500px);height:auto;aspect-ratio:auto}
+  .location-feature .location-photo img{height:auto;aspect-ratio:4/5}
+  .location-content{max-width:650px}
   .location-eyebrow{margin-bottom:18px}
-  .location .location-content h2{font-size:clamp(44px,10vw,60px)}
+  .location .location-content h2{font-size:clamp(44px,6vw,60px)}
   .location .location-intro{margin:20px 0 25px;font-size:16px}
-  .location .location-map{padding:0 24px 58px}
+  .location .location-map{padding:34px 0 58px}
 }
-@media(max-width:440px){.location-feature .location-photo{height:280px}.location-feature .location-actions{flex-direction:column}.location-feature .location-actions a{width:100%}}
+@media(max-width:560px){.hero{padding:44px 24px 38px}.hero-art{height:300px}.location.section{padding-top:54px}.location .location-content h2{font-size:clamp(44px,10vw,56px)}}
+@media(max-width:440px){.location-feature .location-actions{flex-direction:column}.location-feature .location-actions a{width:100%}}
 @media(prefers-reduced-motion:reduce){.location-feature .location-actions a{transition:none}}
 .faq-list #faq-estacionamento{scroll-margin-top:104px}
