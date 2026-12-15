@@ -12,7 +12,7 @@ Site institucional estático com blog em `blog/`, pronto para Vercel no domínio
 
 ## Conteúdo
 
-- `image/` reúne logotipos transparentes, retrato da Samara, fotos do studio e resultados finalizados de cabelo.
+- `image/` reúne logotipos transparentes, retrato da Samara, fachada com a placa do carro borrada, fotos do studio e resultados finalizados de cabelo.
 - A foto de antes compartilhada não é usada no site.
 - A abertura usa o resultado original de cabelo longo. A galeria mostra três resultados finais de cabelo e duas fotos do espaço, sem recortes das imagens; no celular, os resultados deslizam horizontalmente. As avaliações priorizam os relatos, sem repetir imagens do ambiente.
 - Os artigos de sobrancelhas e henna usam cartões de texto enquanto não houver fotografias reais desses atendimentos.

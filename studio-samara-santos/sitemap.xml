@@ -11,9 +11,12 @@
     <image:image><image:loc>https://studiosamarasantos.vercel.app/image/studio-painel.jpg</image:loc></image:image>
   </url>
   <url><loc>https://studiosamarasantos.vercel.app/blog/</loc></url>
-  <url><loc>https://studiosamarasantos.vercel.app/blog/design-de-sobrancelhas-jundiai/</loc></url>
-  <url><loc>https://studiosamarasantos.vercel.app/blog/henna-sobrancelhas-jundiai/</loc></url>
-  <url><loc>https://studiosamarasantos.vercel.app/blog/studio-samara-santos-jardim-guanabara-jundiai/</loc></url>
+  <url><loc>https://studiosamarasantos.vercel.app/blog/design-de-sobrancelhas-jundiai/</loc><image:image><image:loc>https://studiosamarasantos.vercel.app/image/design-sobrancelhas-ilustrativo.webp</image:loc></image:image></url>
+  <url><loc>https://studiosamarasantos.vercel.app/blog/henna-sobrancelhas-jundiai/</loc><image:image><image:loc>https://studiosamarasantos.vercel.app/image/henna-sobrancelhas-ilustrativo.webp</image:loc></image:image></url>
+  <url>
+    <loc>https://studiosamarasantos.vercel.app/blog/studio-samara-santos-jardim-guanabara-jundiai/</loc>
+    <image:image><image:loc>https://studiosamarasantos.vercel.app/image/fachada-studio-samara-santos-jundiai.webp</image:loc></image:image>
+  </url>
   <url><loc>https://studiosamarasantos.vercel.app/blog/cuidados-com-cabelos-jundiai/</loc></url>
   <url><loc>https://studiosamarasantos.vercel.app/blog/limpeza-de-pele-jundiai/</loc></url>
 </urlset>
