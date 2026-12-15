@@ -8,3 +8,9 @@ As fotos devem corresponder ao assunto específico do texto. Priorize o acervo r
 ## Padrão editorial dos artigos
 
 Use a estrutura compartilhada de blog/blog.css. Preserve título, introdução, sumário, mídia alinhada, seções e agendamento. Use galerias quando as fotos reais ajudarem a explicar o assunto. Descreva o que está visível e evite classificar cortes sem confirmação. Revise recortes, legendas e leitura no celular antes de publicar.
+
+## Revisão visual antes da publicação
+
+Distribua as fotos ao longo do artigo junto aos trechos correspondentes. Use uma foto principal que explique a pauta, preserve o cabelo e os detalhes relevantes no enquadramento e mantenha as legendas próximas. Use desenhos explicativos quando ajudarem, identificando-os como esquemas.
+
+Gere uma prévia completa em localhost com o mesmo HTML e CSS da publicação. Só publique a versão aprovada visualmente pelo Silvio. Qualquer alteração no conteúdo, fotos, modelo ou estilos invalida a aprovação e exige nova revisão. Confira desktop e celular.
