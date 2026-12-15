@@ -2,8 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://studiosamarasantos.vercel.app/</loc>
-    <image:image><image:loc>https://studiosamarasantos.vercel.app/image/resultado-cabelo-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://studiosamarasantos.vercel.app/image/resultado-cabelo-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studiosamarasantos.vercel.app/image/resultado-cabelo-acobreado.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studiosamarasantos.vercel.app/image/resultado-corte-curto.jpg</image:loc></image:image>
+    <image:image><image:loc>https://studiosamarasantos.vercel.app/image/resultado-cachos-iluminados.jpg</image:loc></image:image>
     <image:image><image:loc>https://studiosamarasantos.vercel.app/image/studio-atendimento.jpg</image:loc></image:image>
     <image:image><image:loc>https://studiosamarasantos.vercel.app/image/studio-estacao.jpg</image:loc></image:image>
     <image:image><image:loc>https://studiosamarasantos.vercel.app/image/studio-painel.jpg</image:loc></image:image>
