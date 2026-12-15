@@ -66,6 +66,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.dataLayer.push({ event: 'faq_expand', button_text: item.querySelector('summary')?.textContent || '', section: 'faq', page_path: location.pathname });
   }));
 
+  const parkingFaq = document.querySelector('#faq-estacionamento');
+  if (parkingFaq) {
+    const openParkingFaq = () => { parkingFaq.open = true; };
+    document.querySelector('a[href="#faq-estacionamento"]')?.addEventListener('click', openParkingFaq);
+    if (location.hash === '#faq-estacionamento') openParkingFaq();
+  }
+
   document.querySelectorAll('.service-row').forEach(row => {
     const link = row.querySelector('a[data-service]');
     if (!link) return;
