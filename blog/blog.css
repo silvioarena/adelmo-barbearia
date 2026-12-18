@@ -183,6 +183,7 @@ main > p:not(.eyebrow) { max-width: 55ch; margin: 20px 0 28px; }
   margin: 0; padding: 10px 15px; color: var(--muted); font-size: .88rem; line-height: 1.5;
 }
 .article .article-inline-photo { margin-block: clamp(24px, 4vw, 42px); }
+.article .photo-reference img { aspect-ratio: 3 / 2; object-fit: contain; }
 .article .photo-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 .article .photo-portrait img { aspect-ratio: 4 / 5; object-position: center 30%; }
 .article .photo-portrait figcaption { display: grid; gap: 8px; padding: clamp(18px, 3vw, 30px); }
