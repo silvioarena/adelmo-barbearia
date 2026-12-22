@@ -45,6 +45,11 @@ main > p:not(.eyebrow) { max-width: 55ch; margin: 20px 0 28px; }
 .post-card-body p { margin: 0; color: #435575; font-size: .94rem; }
 .post-card:hover .post-read, .post-card:focus-visible .post-read { text-decoration: underline; }
 .post-read { margin-top: auto; padding-top: 6px; color: var(--navy); font-weight: 700; text-underline-offset: .2em; }
+.post-card[hidden], .blog-pagination[hidden] { display: none; }
+.blog-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+.blog-pagination button { min-width: 44px; min-height: 44px; border: 1px solid var(--navy); border-radius: 6px; background: transparent; color: var(--navy); font: inherit; font-weight: 700; cursor: pointer; }
+.blog-pagination button[aria-current="page"] { background: var(--navy); color: #fff; }
+.blog-pagination button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .blog-index main .back-home { max-width: none; margin: 28px 0 0; }
 .article-page {
   --line: #c4d2e7;

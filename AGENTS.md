@@ -16,3 +16,7 @@ Distribua as fotos ao longo do artigo junto aos trechos correspondentes. Use uma
 Gere uma prévia completa em localhost com o mesmo HTML e CSS da publicação. Só publique a versão aprovada visualmente pelo Silvio. Qualquer alteração no conteúdo, fotos, modelo ou estilos invalida a aprovação e exige nova revisão. Confira desktop e celular.
 
 Para capas do blog, escolha fotos distintas e relacionadas a cada pauta. Confira a lista de artigos lado a lado e preserve o cabelo no recorte.
+
+## Ordem do blog
+
+Liste os artigos do primeiro publicado ao último, com a data mais antiga no início. Mostre até seis artigos por página; o sétimo abre a página 2. Preserve a mesma ordem em buscas, filtros e destaques quando existirem. Use as datas reais, sem inventar datas de publicação.
