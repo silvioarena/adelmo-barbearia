@@ -5,3 +5,4 @@ User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://adelmobarbearia.vercel.app/sitemap.xml
+Sitemap: https://adelmobarbearia.vercel.app/blog/arena-sitemap.xml
