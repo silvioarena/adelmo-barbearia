@@ -74,6 +74,31 @@
 
 .blog-index-page .finder-content .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .blog-index-page .finder-content .blog-grid > .blog-card { grid-column: span 1; }
+.blog-index-page .finder-content .blog-grid > .blog-card > img,
+.blog-index-page .finder-content .blog-grid > .blog-card > .blog-card-media {
+  display: block;
+  width: 100%;
+  height: 260px;
+  background: none;
+}
+.blog-index-page .finder-content .blog-grid > .blog-card > img {
+  object-fit: cover;
+  object-position: center;
+}
+.blog-index-page .finder-content .blog-grid > .blog-card > .blog-card-media--duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  overflow: hidden;
+}
+.blog-card-media--duo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  object-position: center 37%;
+}
 .blog-index-page .finder-pages a { color: #713849; background: #fff; border-color: #a77c86; }
 .blog-index-page .finder-pages a[aria-current="page"] { color: #fff; background: #713849; border-color: #713849; text-decoration: none; }
 @media (max-width: 600px) {
