@@ -23,7 +23,7 @@
       meta.className = 'post-meta';
       const category = document.createElement('span');
       category.className = 'post-category';
-      category.textContent = 'Artigo';
+      category.textContent = article.category || 'Dicas e orientações';
       const time = document.createElement('time');
       time.dateTime = article.published_at.slice(0, 10);
       time.textContent = new Date(article.published_at).toLocaleDateString('pt-BR');
