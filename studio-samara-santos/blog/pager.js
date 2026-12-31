@@ -1,11 +1,57 @@
-(() => {
+(async () => {
   const grid = document.querySelector('.blog-grid');
   const pager = document.querySelector('.blog-pager');
   const status = document.querySelector('.blog-page-status');
   if (!grid || !pager || !status) return;
 
+  try {
+    const response = await fetch('/blog/arena-feed', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Feed indisponível');
+    const feed = await response.json();
+    const existing = new Set([...grid.querySelectorAll('.blog-card[href]')]
+      .map((card) => new URL(card.href, location.href).pathname));
+    for (const article of feed.articles || []) {
+      if (existing.has(new URL(article.url, location.href).pathname)) continue;
+      const card = document.createElement('a');
+      card.className = 'blog-card';
+      card.href = article.url;
+      if (article.cover_url) {
+        const image = document.createElement('img');
+        image.src = article.cover_url;
+        image.alt = article.cover_alt || '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        card.append(image);
+      }
+      const body = document.createElement('span');
+      body.className = 'blog-card-body';
+      const meta = document.createElement('span');
+      meta.className = 'journal-meta';
+      meta.textContent = `${article.category || 'Dicas e orientações'} · ${new Date(article.published_at).toLocaleDateString('pt-BR')}`;
+      const title = document.createElement('strong');
+      title.textContent = article.title;
+      const summary = document.createElement('span');
+      summary.className = 'blog-card-summary';
+      summary.textContent = article.excerpt;
+      const read = document.createElement('span');
+      read.className = 'read-link';
+      read.textContent = 'Ler artigo';
+      body.append(meta, title, summary, read);
+      card.append(body);
+      grid.append(card);
+    }
+  } catch (error) {
+    console.error('Não foi possível carregar novos artigos do blog.', error);
+  }
+
   const posts = [...grid.querySelectorAll('.blog-card')];
-  const perPage = 3;
+  posts.forEach((post, index) => {
+    const meta = post.querySelector('.journal-meta');
+    if (meta && !/^Artigo \d+/.test(meta.textContent)) {
+      meta.textContent = 'Artigo ' + (index + 1) + ' · ' + meta.textContent;
+    }
+  });
+  const perPage = 6;
   const pages = Math.ceil(posts.length / perPage);
 
   function pageFromUrl() {
@@ -36,8 +82,8 @@
       : 'Nenhum artigo disponível';
 
     pager.replaceChildren();
-    pager.hidden = pages <= 1;
-    if (pages <= 1) return;
+    pager.hidden = posts.length === 0;
+    if (posts.length === 0) return;
 
     function add(label, target, accessibleLabel) {
       const link = document.createElement('a');
