@@ -1,10 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/blog/arena-feed", "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/feed" },
-    { "source": "/blog/arena-sitemap.xml", "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/sitemap.xml" },
-    { "source": "/blog/arena-script.js", "destination": "https://saldo-clientes.vercel.app/blog-preview.js" },
-    { "source": "/blog/arena-media/:id", "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/media/:id" },
-    { "source": "/blog/arena/:id/", "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/article/:id" }
-  ]
+    {
+      "source": "/blog/arena-feed/",
+      "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/feed"
+    },
+    {
+      "source": "/blog/arena-sitemap.xml",
+      "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/sitemap.xml"
+    },
+    {
+      "source": "/blog/arena-script.js",
+      "destination": "https://saldo-clientes.vercel.app/blog-preview.js"
+    },
+    {
+      "source": "/blog/arena-media/:id/",
+      "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/media/:id"
+    },
+    {
+      "source": "/blog/arena/:id/",
+      "destination": "https://saldo-clientes.vercel.app/public-blog/adelmo/article/:id"
+    }
+  ],
+  "trailingSlash": true
 }
