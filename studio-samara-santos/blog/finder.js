@@ -3,40 +3,15 @@
   if (!grid) return;
 
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const layout = document.createElement('div');
-  layout.className = 'finder-layout';
-  grid.before(layout);
-
-  const sidebar = document.createElement('aside');
-  sidebar.className = 'finder-sidebar';
-  sidebar.setAttribute('aria-label', 'Busca e assuntos');
-  sidebar.innerHTML = '<form class="finder-search" role="search"><label for="finder-query">Buscar artigos</label><input id="finder-query" type="search" placeholder="Serviço ou assunto"><button type="submit">Buscar</button></form><section class="finder-topics" aria-label="Assuntos"><h2>Assuntos</h2><div class="finder-options"></div></section>';
-
-  const content = document.createElement('div');
-  content.className = 'finder-content';
-  layout.append(sidebar, content);
-
-  const topLine = document.createElement('div');
-  topLine.className = 'finder-topline';
-  const topSummary = document.createElement('p');
-  topSummary.className = 'finder-summary';
-  const topPages = document.createElement('nav');
-  topPages.className = 'finder-pages';
-  topPages.setAttribute('aria-label', 'Páginas dos artigos, acima da lista');
-  topLine.append(topSummary, topPages);
-  content.append(topLine, grid);
-
-  const footer = document.createElement('div');
-  footer.className = 'finder-results';
-  const status = document.createElement('p');
-  status.className = 'finder-status';
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
-  const bottomPages = document.createElement('nav');
-  bottomPages.className = 'finder-pages';
-  bottomPages.setAttribute('aria-label', 'Páginas dos artigos, abaixo da lista');
-  footer.append(status, bottomPages);
-  content.append(footer);
+  const layout = grid.closest('.finder-layout');
+  if (!layout) return;
+  const sidebar = layout.querySelector('.finder-sidebar');
+  const topLine = layout.querySelector('.finder-topline');
+  const topSummary = topLine.querySelector('.finder-summary');
+  const topPages = topLine.querySelector('.finder-pages');
+  const footer = layout.querySelector('.finder-results');
+  const status = footer.querySelector('.finder-status');
+  const bottomPages = footer.querySelector('.finder-pages');
 
   const input = sidebar.querySelector('input');
   const options = sidebar.querySelector('.finder-options');

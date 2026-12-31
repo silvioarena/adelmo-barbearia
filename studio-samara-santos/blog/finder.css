@@ -46,6 +46,7 @@
 .finder-search button { background: var(--finder-ink); color: #fff; font-weight: 700; }
 .finder-options { display: grid; gap: 5px; }
 .finder-options button { text-align: left; background: transparent; border-color: transparent; }
+.finder-options span { display: block; padding: 10px 11px; color: var(--finder-ink); }
 .finder-options button[aria-pressed="true"] { background: var(--finder-active); border-color: var(--finder-line); font-weight: 700; }
 .finder-options button:hover { text-decoration: underline; }
 .finder-layout :focus-visible, .finder-pages :focus-visible { outline: 3px solid #6689db; outline-offset: 3px; }
